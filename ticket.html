@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Cupom - Carlao Lanches</title>
+<style>
+body{font-family:monospace;padding:8px;white-space:pre-wrap}
+.separator{border-top:1px dashed #000;margin:6px 0}
+.center{text-align:center}
+.small{font-size:12px}
+</style>
+</head>
+<body>
+<div id="content">Gerando cupom...</div>
+<script>
+function formatMoney(v){ return Number(v).toFixed(2).replace('.',','); }
+function render(){
+  const data = JSON.parse(localStorage.getItem('carlao_ticket')||'null');
+  if(!data){ document.getElementById('content').textContent='Sem dados do pedido.'; return; }
+  const lines = [];
+  lines.push('CARLAO LANCHES');
+  lines.push('Rua (endereço) - Cachoeira');
+  lines.push('Tel: 51 3722-5848');
+  lines.push('------------------------------');
+  data.cart.forEach(it=>{
+    lines.push(`${it.qty} x ${it.name}`);
+    if(it.removed && it.removed.length) lines.push('  - Sem: ' + it.removed.join(', '));
+    if(it.observation) lines.push('  - Obs: ' + it.observation);
+  });
+  lines.push('------------------------------');
+  lines.push('TOTAL: R$ ' + data.total);
+  lines.push('------------------------------');
+  lines.push('Obrigado!');
+  document.getElementById('content').textContent = lines.join('\\n');
+  // auto-print for convenience (comment out if not desired)
+  // window.print();
+}
+render();
+</script>
+</body>
+</html>

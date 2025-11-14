@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Carlao Lanches - Cardápio Digital</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Carlao Lanches</h1>
+  <a class="insta" href="https://instagram.com/carlaolanchescachoeira" target="_blank">@carlaolanchescachoeira</a>
+  <div id="openStatus" class="status"></div>
+</header>
+
+<main>
+  <nav id="categories"></nav>
+
+  <section id="menu"></section>
+
+  <aside id="cart">
+    <h2>Seu Pedido</h2>
+    <div id="items"></div>
+    <div class="summary">
+      <label><input type="radio" name="fulfillment" value="pickup" checked> Retirar no local</label><br>
+      <label><input type="radio" name="fulfillment" value="delivery"> Tele (+R$ 10,00 no perímetro urbano)</label>
+      <div id="addressBox" style="display:none; margin-top:6px;">
+        <input id="address" placeholder="Endereço para entrega (opcional)"/>
+      </div>
+      <div class="totais">Subtotal: R$ <span id="subtotal">0.00</span></div>
+      <div class="totais">Taxa Tele (se aplica): R$ <span id="taxa">0.00</span></div>
+      <div class="totais"><strong>Total: R$ <span id="total">0.00</span></strong></div>
+      <button id="finalizar">Finalizar pelo WhatsApp</button>
+      <div id="printOption" style="margin-top:8px; display:none;">
+        <button id="imprimir">Imprimir pedido (Epson T20) — Gerar cupom</button>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- Modal simples para confirmação antes de enviar -->
+<div id="modal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <h3>Confirmar envio para WhatsApp</h3>
+    <pre id="preview"></pre>
+    <div style="text-align:right">
+      <button id="confirmSend">Enviar para WhatsApp</button>
+      <button id="closeModal">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
